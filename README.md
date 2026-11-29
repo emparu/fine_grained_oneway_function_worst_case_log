@@ -1,5 +1,16 @@
 # A worst-case inversion gap for Boolean circuits, checked in Lean 4
 
+## Human note
+As I understand, if this is correct, a theorem in the OpenAI proof of the lower bound for the matrix multiplication exponent implies the existence of a fine grained worst-case one way function, meaning that there exists f: {0,1}^(n+O(log n)) -> {0,1}^n such that f can be computed with O(n) boolean fan in 2 logic gates, but any circuit family that gives an element of the preimage of f(x) for every x requires a number of gates that grows as Ω(n (log n)^σ), for some fixed σ > 0, at all large sizes of this form (n = 2w·2^w for all large w). The function is simple: take a list of n = 2^w·2w bits, consisting of 2^w 2w-bit binary strings, 2 positions of the list (given as two w-bit addresses), and an additional 2w-bit string. Then replace the strings in both positions by the additional one. Any circuit for the reversal task gives a circuit that decides whether some string is repeated in a list, in order to find position candidates for the input. In a computer one typically solves this with a sorting algorithm (traditionally O(n log n)) or indexing positions in memory, which is O(n) in a RAM model with arbitrarily large strings. But in a boolean circuit model, this proves that at least Ω(n (log n)^σ) gates are required. This doesn't imply a fine grained worst-case one-way function for turing machine models, since the lower bound is proved only for circuits, and the gap is only logarithmic. It is also worst case only: nothing is proved about inverting a random fraction of the outputs, so it is not a one-way function in the cryptographic sense. The upstream proof is checked in Lean but has not been refereed by a human.
+
+Moreover, there is an attempt to prove a fractional power gap for a different function. In that case, the claim is conditional: E_s can be computed in O(n) gates, but a family of circuits for reversal (finding an element of the preimage from an element of the image of f(x) for every x) at every n is impossible if the number of gates grows as O(n^(1+σ)) for some fixed σ, provided that Boolean circuits for n × n matrix multiplication over F_2 need n^(2+ε) gates. This would require extending the matrix multiplication result, which is about arithmetic circuits, to boolean circuits. That wasn't successful.
+
+It seems like there was no gap in order of growth, at least for functions computable in O(n) gates in unrestricted boolean circuits, until now, the biggest being a constant factor.
+
+Note: In our case the input has width n+O(log n) rather than n but that extra width doesn't lead to any easy trick that allows proving that a map computable with O(n) gates requires Ω(n (log n)^σ) gates for reversal.
+
+## Introduction
+
 This repository proves, in Lean 4 and with no hypotheses, that an explicit map has a circuit with a
 linear number of gates, while every circuit that inverts it on all of its outputs is larger by a factor
 that grows like a power of log N. Circuits are straight-line programs over all binary gates, and size

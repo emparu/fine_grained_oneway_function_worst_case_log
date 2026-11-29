@@ -1,0 +1,202 @@
+# lake build FGOWF FGOWFUp
+ℹ [11/116] Replayed FGOWF.Final
+info: FGOWF/Final.lean:97:0: 'FGOWF.fine_grained_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FGOWF/Final.lean:99:0: 'FGOWF.plant_inverter_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FGOWF/Final.lean:101:0: 'FGOWF.range_plant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FGOWF/Final.lean:103:0: 'FGOWF.range_decider' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FGOWF/Final.lean:105:0: 'FGOWF.plantCircuit_computes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FGOWF/Final.lean:107:0: FGOWF.fine_grained_gap : ∀ (w B : Nat),
+  1 ≤ w →
+    FGOWF.UpstreamForm w B →
+      (FGOWF.plantCircuit (2 * w) (2 ^ w)).Computes (2 * w + 2 ^ w + 2 * w * 2 ^ w) (FGOWF.plant (2 * w) (2 ^ w)) ∧
+        (FGOWF.plantCircuit (2 * w) (2 ^ w)).size = 6 * (2 * w * 2 ^ w) + 3 * 2 ^ w + 4 ∧
+          ∀ (G : FGOWF.MCircuit),
+            G.Inverts (2 * w * 2 ^ w) (2 * w + 2 ^ w + 2 * w * 2 ^ w) (FGOWF.plant (2 * w) (2 ^ w)) →
+              B ≤ G.size + (11 * (2 * w * 2 ^ w) + 4 * 2 ^ w + 2 * w + 6)
+info: FGOWF/Final.lean:108:0: FGOWF.range_plant : ∀ (k m : Nat),
+  2 ≤ m →
+    ∀ (y : List Bool),
+      y.length = k * m → ((∃ s, s.length = k + m + k * m ∧ FGOWF.plant k m s = y) ↔ ¬(FGOWF.chunks k m y).Nodup)
+info: FGOWF/Final.lean:109:0: FGOWF.range_decider : ∀ (n N : Nat) (f : List Bool → List Bool),
+  (∀ (x : List Bool), x.length = N → (f x).length = n) →
+    0 < n →
+      ∀ (F G : FGOWF.MCircuit),
+        F.Computes N f →
+          G.Inverts n N f →
+            FGOWF.WF (FGOWF.deciderGates n N F G) n ∧
+              (FGOWF.deciderGates n N F G).length = G.size + F.size + N + 4 * n + 1 ∧
+                ∀ (y : List Bool),
+                  y.length = n → (FGOWF.output (FGOWF.deciderGates n N F G) y = true ↔ ∃ x, x.length = N ∧ f x = y)
+info: FGOWF/Final.lean:111:0: 'FGOWF.inverter_exists_plant' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [14/116] Replayed FGOWF.AddressFinal
+info: FGOWF/AddressFinal.lean:71:0: 'FGOWF.fine_grained_gap_addr' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FGOWF/AddressFinal.lean:73:0: 'FGOWF.range_plantAddr' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FGOWF/AddressFinal.lean:75:0: 'FGOWF.plantAddrCircuit_computes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FGOWF/AddressFinal.lean:77:0: 'FGOWF.inverter_exists_addr' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FGOWF/AddressFinal.lean:79:0: FGOWF.fine_grained_gap_addr : ∀ (w B : Nat),
+  1 ≤ w →
+    FGOWF.UpstreamForm w B →
+      (FGOWF.plantAddrCircuit w).Computes (4 * w + 2 * w * 2 ^ w) (FGOWF.plantAddr w) ∧
+        (FGOWF.plantAddrCircuit w).size = 8 * (2 * w * 2 ^ w) + 7 * 2 ^ w + 2 * w + 4 ∧
+          ∀ (G : FGOWF.MCircuit),
+            G.Inverts (2 * w * 2 ^ w) (4 * w + 2 * w * 2 ^ w) (FGOWF.plantAddr w) →
+              B ≤ G.size + (13 * (2 * w * 2 ^ w) + 7 * 2 ^ w + 6 * w + 6)
+info: FGOWF/AddressFinal.lean:80:0: FGOWF.range_plantAddr : ∀ (w : Nat),
+  1 ≤ w →
+    ∀ (y : List Bool),
+      y.length = 2 * w * 2 ^ w →
+        ((∃ s, s.length = 4 * w + 2 * w * 2 ^ w ∧ FGOWF.plantAddr w s = y) ↔ ¬(FGOWF.chunks (2 * w) (2 ^ w) y).Nodup)
+ℹ [418/537] Built FGOWF.Complete (455ms)
+info: FGOWF/Complete.lean:118:0: 'FGOWF.inverter_of_program' depends on axioms: [propext, Quot.sound]
+info: FGOWF/Complete.lean:120:0: FGOWF.inverter_of_program : ∀ (P n M : Nat),
+  0 < M →
+    ∀ (U : List Bool → List Bool → List Bool) (E : List Bool → List Bool),
+      (∀ (q x : List Bool), q.length = P → x.length = n → E (q ++ x) = q ++ U q x) →
+        (∀ (q x : List Bool), q.length = P → x.length = n → (U q x).length = M) →
+          ∀ (p : List Bool),
+            p.length = P →
+              ∀ (G : FGOWF.MCircuit),
+                G.Inverts (P + M) (P + n) E → ∃ G', (G'.Inverts M n fun x => U p x) ∧ G'.size = G.size + (2 * P + M)
+ℹ [3370/3375] Replayed ListDistinct
+info: ListDistinct.lean:401:0: 'ListDistinctExposition.manyList_unfolded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ListDistinct.lean:402:0: 'ListDistinctExposition.manyList_full_unfolded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ListDistinct.lean:403:0: 'ListDistinctExposition.one_list_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ListDistinct.lean:404:0: 'ListDistinctExposition.gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ListDistinct.lean:405:0: 'ListDistinctExposition.copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ListDistinct.lean:406:0: 'ListDistinctExposition.pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ListDistinct.lean:407:0: 'ListDistinctExposition.deterministic_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ListDistinct.lean:408:0: 'ListDistinctExposition.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ListDistinct.lean:409:0: 'ListDistinctExposition.tagged_hard' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ListDistinct.lean:410:0: 'OAI.LinearAlgebra.MatrixExponent.BatchDescent.manyList' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ListDistinct.lean:411:0: 'OAI.LinearAlgebra.MatrixExponent.BatchDescent.hard' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ListDistinct.lean:412:0: ListDistinctExposition.deterministic_lower : ∀ (F : Type) [inst : Field F] [Finite F],
+  ∃ σ,
+    0 < σ ∧
+      ∀ᶠ (w : ℕ) in Filter.atTop,
+        ∀ (m : ℕ),
+          OAI.LinearAlgebra.MatrixExponent.DNet F
+              (OAI.LinearAlgebra.MatrixExponent.tree w (OAI.LinearAlgebra.MatrixExponent.word (2 * w)))
+              OAI.LinearAlgebra.MatrixExponent.Wire.bit
+              (fun x => decide (OAI.LinearAlgebra.MatrixExponent.flatten w x).Nodup) m →
+            ↑(OAI.LinearAlgebra.MatrixExponent.listBits w) * (↑w ^ σ - 3) < 3 * (↑m + 1)
+info: ListDistinct.lean:413:0: ListDistinctExposition.circuit_lower : ∀ (F : Type) [Field F] [Finite F],
+  ∃ σ,
+    0 < σ ∧
+      ∀ᶠ (w : ℕ) in Filter.atTop,
+        ∀ (gs : List ListDistinctExposition.Gate),
+          ListDistinctExposition.WF gs (OAI.LinearAlgebra.MatrixExponent.listBits w) →
+            (∀
+                (x :
+                  OAI.LinearAlgebra.MatrixExponent.Val
+                    (OAI.LinearAlgebra.MatrixExponent.tree w (OAI.LinearAlgebra.MatrixExponent.word (2 * w)))),
+                ListDistinctExposition.output gs
+                    (ListDistinctExposition.inputBits
+                      (OAI.LinearAlgebra.MatrixExponent.tree w (OAI.LinearAlgebra.MatrixExponent.word (2 * w))) x) =
+                  decide (OAI.LinearAlgebra.MatrixExponent.flatten w x).Nodup) →
+              ↑(OAI.LinearAlgebra.MatrixExponent.listBits w) * (↑w ^ σ - 3) <
+                3 * (2 * ↑(OAI.LinearAlgebra.MatrixExponent.listBits w) + 4 * ↑gs.length + 1)
+info: ListDistinct.lean:414:0: 'ListDistinctExposition.circuit_dnet' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ListDistinct.lean:415:0: 'ListDistinctExposition.circuit_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ListDistinct.lean:416:0: def ListDistinctExposition.run : List ListDistinctExposition.Gate → List Bool → List Bool :=
+fun x x_1 => List.brecOn (motive := fun x => List Bool → List Bool) x ListDistinctExposition.run._f x_1
+info: ListDistinct.lean:417:0: def ListDistinctExposition.WF : List ListDistinctExposition.Gate → ℕ → Prop :=
+fun x x_1 => List.brecOn (motive := fun x => ℕ → Prop) x ListDistinctExposition.WF._f x_1
+info: ListDistinct.lean:418:0: def ListDistinctExposition.output : List ListDistinctExposition.Gate → List Bool → Bool :=
+fun gs s => (ListDistinctExposition.run gs s).headD false
+info: ListDistinct.lean:419:0: inductive OAI.LinearAlgebra.MatrixExponent.Net : (F : Type) →
+  [Field F] →
+    (a b : OAI.LinearAlgebra.MatrixExponent.Wire) →
+      (OAI.LinearAlgebra.MatrixExponent.Val a → OAI.LinearAlgebra.MatrixExponent.Val b → F) → ℕ → Prop
+number of parameters: 2
+constructors:
+OAI.LinearAlgebra.MatrixExponent.Net.empty : ∀ {F : Type} [inst : Field F],
+  OAI.LinearAlgebra.MatrixExponent.Net F OAI.LinearAlgebra.MatrixExponent.Wire.unit
+    OAI.LinearAlgebra.MatrixExponent.Wire.unit (fun x x_1 => 1) 0
+OAI.LinearAlgebra.MatrixExponent.Net.table : ∀ {F : Type} [inst : Field F] (a b : OAI.LinearAlgebra.MatrixExponent.Wire)
+  (k : OAI.LinearAlgebra.MatrixExponent.Val a → OAI.LinearAlgebra.MatrixExponent.Val b → F),
+  OAI.LinearAlgebra.MatrixExponent.wd a + OAI.LinearAlgebra.MatrixExponent.wd b ≤ 3 →
+    OAI.LinearAlgebra.MatrixExponent.Net F a b k 1
+OAI.LinearAlgebra.MatrixExponent.Net.par : ∀ {F : Type} [inst : Field F]
+  {a b c d : OAI.LinearAlgebra.MatrixExponent.Wire}
+  {k : OAI.LinearAlgebra.MatrixExponent.Val a → OAI.LinearAlgebra.MatrixExponent.Val b → F}
+  {l : OAI.LinearAlgebra.MatrixExponent.Val c → OAI.LinearAlgebra.MatrixExponent.Val d → F} {m n : ℕ},
+  OAI.LinearAlgebra.MatrixExponent.Net F a b k m →
+    OAI.LinearAlgebra.MatrixExponent.Net F c d l n →
+      OAI.LinearAlgebra.MatrixExponent.Net F (a.pair c) (b.pair d) (fun x y => k x.1 y.1 * l x.2 y.2) (m + n)
+OAI.LinearAlgebra.MatrixExponent.Net.comp : ∀ {F : Type} [inst : Field F]
+  {a b c : OAI.LinearAlgebra.MatrixExponent.Wire}
+  {k : OAI.LinearAlgebra.MatrixExponent.Val a → OAI.LinearAlgebra.MatrixExponent.Val b → F}
+  {l : OAI.LinearAlgebra.MatrixExponent.Val b → OAI.LinearAlgebra.MatrixExponent.Val c → F} {m n : ℕ},
+  OAI.LinearAlgebra.MatrixExponent.Net F a b k m →
+    OAI.LinearAlgebra.MatrixExponent.Net F b c l n →
+      OAI.LinearAlgebra.MatrixExponent.Net F a c (fun x z => ∑ y, k x y * l y z) (m + n)
+OAI.LinearAlgebra.MatrixExponent.Net.trace : ∀ {F : Type} [inst : Field F]
+  {a b c : OAI.LinearAlgebra.MatrixExponent.Wire}
+  {k : OAI.LinearAlgebra.MatrixExponent.Val (a.pair c) → OAI.LinearAlgebra.MatrixExponent.Val (b.pair c) → F} {m : ℕ},
+  OAI.LinearAlgebra.MatrixExponent.Net F (a.pair c) (b.pair c) k m →
+    OAI.LinearAlgebra.MatrixExponent.Net F a b (fun x y => ∑ z, k (x, z) (y, z)) m
+OAI.LinearAlgebra.MatrixExponent.Net.pre : ∀ {F : Type} [inst : Field F] {a b c : OAI.LinearAlgebra.MatrixExponent.Wire}
+  {f : OAI.LinearAlgebra.MatrixExponent.Val a → OAI.LinearAlgebra.MatrixExponent.Val b}
+  {k : OAI.LinearAlgebra.MatrixExponent.Val b → OAI.LinearAlgebra.MatrixExponent.Val c → F} {m : ℕ},
+  OAI.LinearAlgebra.MatrixExponent.Net F b c k m →
+    OAI.LinearAlgebra.MatrixExponent.Rewire a b f → OAI.LinearAlgebra.MatrixExponent.Net F a c (fun x y => k (f x) y) m
+OAI.LinearAlgebra.MatrixExponent.Net.post : ∀ {F : Type} [inst : Field F]
+  {a b c : OAI.LinearAlgebra.MatrixExponent.Wire}
+  {f : OAI.LinearAlgebra.MatrixExponent.Val c → OAI.LinearAlgebra.MatrixExponent.Val b}
+  {k : OAI.LinearAlgebra.MatrixExponent.Val a → OAI.LinearAlgebra.MatrixExponent.Val b → F} {m : ℕ},
+  OAI.LinearAlgebra.MatrixExponent.Net F a b k m →
+    OAI.LinearAlgebra.MatrixExponent.Rewire c b f → OAI.LinearAlgebra.MatrixExponent.Net F a c (fun x y => k x (f y)) m
+info: ListDistinct.lean:420:0: def OAI.LinearAlgebra.MatrixExponent.Realizes : (F : Type) → [Field F] → ℕ → ℕ → ℕ → Prop :=
+fun F [Field F] w t m =>
+  ∃ v,
+    OAI.LinearAlgebra.MatrixExponent.Net F (OAI.LinearAlgebra.MatrixExponent.lists w t)
+        OAI.LinearAlgebra.MatrixExponent.Wire.unit (fun x x_1 => OAI.LinearAlgebra.MatrixExponent.distinctPower F w t x)
+        v ∧
+      m = v + t * OAI.LinearAlgebra.MatrixExponent.listBits w
+info: ListDistinct.lean:421:0: def OAI.LinearAlgebra.MatrixExponent.ManyList : (ℕ → ℕ → ℕ → Prop) → Prop :=
+fun P =>
+  ∃ σ,
+    0 < σ ∧
+      ∀ᶠ (w : ℕ) in Filter.atTop,
+        ∀ (t m : ℕ),
+          1 ≤ t →
+            t ≤ OAI.LinearAlgebra.MatrixExponent.listBits w →
+              P w t m → ↑t * ↑(OAI.LinearAlgebra.MatrixExponent.listBits w) * ↑w ^ σ < 3 * ↑m
+info: ListDistinct.lean:422:0: def OAI.LinearAlgebra.MatrixExponent.Tagged.Hard : (F : Type) → [Field F] → Prop :=
+fun F [Field F] =>
+  ∃ σ,
+    0 < σ ∧
+      ∀ᶠ (w : ℕ) in Filter.atTop,
+        ∀ (m : ℕ),
+          OAI.LinearAlgebra.MatrixExponent.Net F
+              (OAI.LinearAlgebra.MatrixExponent.Tagged.inputs w (OAI.LinearAlgebra.MatrixExponent.word w))
+              OAI.LinearAlgebra.MatrixExponent.Wire.unit
+              (OAI.LinearAlgebra.MatrixExponent.Tagged.tag F w (OAI.LinearAlgebra.MatrixExponent.word w)) m →
+            2 ^ w * ↑w * ↑w ^ σ ≤ ↑m
+ℹ [3372/3375] Replayed FGOWFUp.LinearInverse
+info: FGOWFUp/LinearInverse.lean:363:0: 'FGOWFUp.Linear.inverse_of_acyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3373/3375] Built FGOWFUp (10s)
+info: FGOWFUp.lean:186:0: 'FGOWFUp.fine_grained_gap_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FGOWFUp.lean:187:0: FGOWFUp.fine_grained_gap_unconditional : ∃ σ,
+  0 < σ ∧
+    ∀ᶠ (w : ℕ) in atTop,
+      (FGOWF.plantCircuit (2 * w) (2 ^ w)).Computes (2 * w + 2 ^ w + 2 * w * 2 ^ w) (FGOWF.plant (2 * w) (2 ^ w)) ∧
+        (FGOWF.plantCircuit (2 * w) (2 ^ w)).size = 6 * (2 * w * 2 ^ w) + 3 * 2 ^ w + 4 ∧
+          ∀ (G : FGOWF.MCircuit),
+            G.Inverts (2 * w * 2 ^ w) (2 * w + 2 ^ w + 2 * w * 2 ^ w) (FGOWF.plant (2 * w) (2 ^ w)) →
+              ↑(2 * w * 2 ^ w) * (↑w ^ σ - 200) < 12 * ↑G.size
+ℹ [3374/3375] Built FGOWFUp.AddressGap (2.1s)
+info: FGOWFUp/AddressGap.lean:61:0: 'FGOWFUp.fine_grained_gap_addr_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FGOWFUp/AddressGap.lean:62:0: FGOWFUp.fine_grained_gap_addr_unconditional : ∃ σ,
+  0 < σ ∧
+    ∀ᶠ (w : ℕ) in atTop,
+      (FGOWF.plantAddrCircuit w).Computes (4 * w + 2 * w * 2 ^ w) (FGOWF.plantAddr w) ∧
+        (FGOWF.plantAddrCircuit w).size = 8 * (2 * w * 2 ^ w) + 7 * 2 ^ w + 2 * w + 4 ∧
+          ∀ (G : FGOWF.MCircuit),
+            G.Inverts (2 * w * 2 ^ w) (4 * w + 2 * w * 2 ^ w) (FGOWF.plantAddr w) →
+              ↑(2 * w * 2 ^ w) * (↑w ^ σ - 250) < 12 * ↑G.size
+Build completed successfully (3375 jobs).
+exit code: 0
+
+# lake env leanchecker FGOWF.Complete
+exit code: 0

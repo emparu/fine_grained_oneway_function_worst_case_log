@@ -1,0 +1,29 @@
+name: build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch the Mathlib build cache
+        run: lake exe cache get || true
+      - name: Build (prints the axioms of the main theorems)
+        run: lake build 2>&1 | tee build.log
+      - name: Check the axioms of the main theorems
+        run: |
+          grep -F "'FGOWF.Proofs.tier5_selector' depends on axioms: [propext, Classical.choice, Quot.sound]" build.log
+          grep -F "'FGOWF.Proofs.tier5_address' depends on axioms: [propext, Classical.choice, Quot.sound]" build.log
+      - name: Check the statements/proofs split
+        run: python3 scripts/layout_check.py . build.log
+      - name: Evaluate the forward circuits on small sizes
+        run: lake env lean test/EvalCheck.lean

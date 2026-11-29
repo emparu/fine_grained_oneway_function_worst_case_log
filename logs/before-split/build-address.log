@@ -1,0 +1,44 @@
+info: ListDistinct.lean:404:0: 'ListDistinctExposition.gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ListDistinct.lean:405:0: 'ListDistinctExposition.copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ListDistinct.lean:406:0: 'ListDistinctExposition.pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ListDistinct.lean:407:0: 'ListDistinctExposition.deterministic_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ListDistinct.lean:408:0: 'ListDistinctExposition.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ListDistinct.lean:409:0: 'ListDistinctExposition.tagged_hard' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ListDistinct.lean:410:0: 'OAI.LinearAlgebra.MatrixExponent.BatchDescent.manyList' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ListDistinct.lean:411:0: 'OAI.LinearAlgebra.MatrixExponent.BatchDescent.hard' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ListDistinct.lean:412:0: ListDistinctExposition.deterministic_lower : ∀ (F : Type) [inst : Field F] [Finite F],
+info: ListDistinct.lean:413:0: ListDistinctExposition.circuit_lower : ∀ (F : Type) [Field F] [Finite F],
+info: ListDistinct.lean:414:0: 'ListDistinctExposition.circuit_dnet' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ListDistinct.lean:415:0: 'ListDistinctExposition.circuit_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ListDistinct.lean:416:0: def ListDistinctExposition.run : List ListDistinctExposition.Gate → List Bool → List Bool :=
+fun x x_1 => List.brecOn (motive := fun x => List Bool → List Bool) x ListDistinctExposition.run._f x_1
+info: ListDistinct.lean:417:0: def ListDistinctExposition.WF : List ListDistinctExposition.Gate → ℕ → Prop :=
+fun x x_1 => List.brecOn (motive := fun x => ℕ → Prop) x ListDistinctExposition.WF._f x_1
+info: ListDistinct.lean:418:0: def ListDistinctExposition.output : List ListDistinctExposition.Gate → List Bool → Bool :=
+fun gs s => (ListDistinctExposition.run gs s).headD false
+info: ListDistinct.lean:419:0: inductive OAI.LinearAlgebra.MatrixExponent.Net : (F : Type) →
+number of parameters: 2
+constructors:
+OAI.LinearAlgebra.MatrixExponent.Net.empty : ∀ {F : Type} [inst : Field F],
+OAI.LinearAlgebra.MatrixExponent.Net.table : ∀ {F : Type} [inst : Field F] (a b : OAI.LinearAlgebra.MatrixExponent.Wire)
+OAI.LinearAlgebra.MatrixExponent.Net.par : ∀ {F : Type} [inst : Field F]
+OAI.LinearAlgebra.MatrixExponent.Net.comp : ∀ {F : Type} [inst : Field F]
+OAI.LinearAlgebra.MatrixExponent.Net.trace : ∀ {F : Type} [inst : Field F]
+OAI.LinearAlgebra.MatrixExponent.Net.pre : ∀ {F : Type} [inst : Field F] {a b c : OAI.LinearAlgebra.MatrixExponent.Wire}
+OAI.LinearAlgebra.MatrixExponent.Net.post : ∀ {F : Type} [inst : Field F]
+info: ListDistinct.lean:420:0: def OAI.LinearAlgebra.MatrixExponent.Realizes : (F : Type) → [Field F] → ℕ → ℕ → ℕ → Prop :=
+fun F [Field F] w t m =>
+info: ListDistinct.lean:421:0: def OAI.LinearAlgebra.MatrixExponent.ManyList : (ℕ → ℕ → ℕ → Prop) → Prop :=
+fun P =>
+info: ListDistinct.lean:422:0: def OAI.LinearAlgebra.MatrixExponent.Tagged.Hard : (F : Type) → [Field F] → Prop :=
+fun F [Field F] =>
+info: FGOWFUp/LinearInverse.lean:363:0: 'FGOWFUp.Linear.inverse_of_acyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FGOWFUp.lean:186:0: 'FGOWFUp.fine_grained_gap_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FGOWFUp.lean:187:0: FGOWFUp.fine_grained_gap_unconditional : ∃ σ,
+info: FGOWFUp/AddressGap.lean:61:0: 'FGOWFUp.fine_grained_gap_addr_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FGOWFUp/AddressGap.lean:62:0: FGOWFUp.fine_grained_gap_addr_unconditional : ∃ σ,
+Build completed successfully (3374 jobs).
+
+real	2m46.640s
+user	0m9.002s
+sys	0m4.886s

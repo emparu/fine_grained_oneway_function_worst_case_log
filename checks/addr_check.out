@@ -1,0 +1,7 @@
+(1) w=1: 256 inputs (= 2^8); lists with a repeated word: 4; image size: 4; image == lists with a repeated word: True
+(1) w=2: 16777216 inputs (= 2^24); lists with a repeated word: 21856; image size: 21856; image == lists with a repeated word: True
+(2) w=10, m=1024, attack reads the first q=20 words, 1000000 trials: selector form inverted on 999975 (0.999975); address form inverted on 1561 (0.001561; predicted about 0.001521)
+(2) w=10, m=1024, attack reads the first q=100 words, 1000000 trials: selector form inverted on 1000000 (1.000000); address form inverted on 14984 (0.014984; predicted about 0.015148)
+(2) w=14, m=16384, attack reads the first q=100 words, 1000000 trials: selector form inverted on 1000000 (1.000000); address form inverted on 102 (0.000102; predicted about 0.000116)
+(3) w=8, 40000 random outputs of the address form: P[K=1]=0.6049 (e^-1/2=0.6065); P[K odd]=0.6835 ((1+e^-1)/2=0.6839); P[K>=1]=1.0000
+(3) w=10, 40000 random outputs of the address form: P[K=1]=0.6072 (e^-1/2=0.6065); P[K odd]=0.6869 ((1+e^-1)/2=0.6839); P[K>=1]=1.0000

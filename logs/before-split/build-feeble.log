@@ -1,0 +1,10 @@
+# lake build FGOWF FGOWFUp
+59:ℹ [195/214] Built FGOWF.Feeble (3.3s)
+60:info: FGOWF/Feeble.lean:632:0: 'FGOWF.feeble_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+61:info: FGOWF/Feeble.lean:634:0: 'FGOWF.chain_inverter_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+62:info: FGOWF/Feeble.lean:636:0: FGOWF.feeble_gap : ∀ (k : Nat),
+205:Build completed successfully (3376 jobs).
+exit code: 0
+
+# lake env leanchecker FGOWF.Feeble
+exit code: 0

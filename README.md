@@ -7,7 +7,11 @@ Moreover, there is an attempt to prove a fractional power gap for a different fu
 
 It seems like there was no gap in order of growth, at least for functions computable in O(n) gates in unrestricted boolean circuits, until now, the biggest being a constant factor.
 
-Note: In our case the input has width n+O(log n) rather than n but that extra width doesn't lead to any easy trick that allows proving that a map computable with O(n) gates requires Ω(n (log n)^σ) gates for reversal.
+Note 1: In our case the input has width n+O(log n) rather than n but that extra width doesn't lead to any easy trick that allows proving that a map computable with O(n) gates requires Ω(n (log n)^σ) gates for reversal.
+
+Note 2: (according to Claude) The result does not follow easily from OpenAI's ω = 9/4 main result alone. A different proof of ω = 9/4 that somehow avoided Theorem 2.2 would plausibly not have given the logarithmic gap.
+
+Note 3: The models used were Claude Opus 5.5 and Claude Fable 5.2
 
 ## Introduction
 
